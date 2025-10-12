@@ -2,8 +2,10 @@
 
 
 import { useState } from "react";
-import alex from '../assets/alex_sample_photo.jpeg';
+import alex from '../assets/alixgdg.jpg';
 import reactPlaceholder from '../assets/react.svg';
+import hackconnect from '../assets/HackConnectLogo.png';
+import techtopia from '../assets/techtopia.png';
 
 export default function Portfolio() {
     const [active, setActive] = useState('all')
@@ -24,22 +26,25 @@ export default function Portfolio() {
     }}
 
     const projects = ([
-        {id: 1, title: 'Project 1', 
+        {id: 1, title: 'HackConnect', 
             category: 'personal', 
-            image: '', 
-            description: 'Description for Project 1'
+            image: hackconnect, 
+            description: 'Hack Connect is an event-hosting platform integrated with the TON Network.',
+            github: 'https://github.com/AlexGaledo/HackConnect'
         },
 
-        {id: 2, title: 'Project 2', 
+        {id: 2, title: 'Techtopia', 
             category: 'hackathon', 
-            image: '', 
-            description: 'Description for Project 2'
+            image: techtopia, 
+            description: 'TechTopia is a launchpad platform designed to empower indie founders and early-stage tech startups.',
+            github: 'https://github.com/AlexGaledo/TechTopia'
         },
 
-        {id: 3, title: 'Project 3', 
+        {id: 3, title: 'TUPreneur', 
             category: 'organization', 
             image: '', 
-            description: 'Description for Project 3'
+            description: 'soon...',
+            github: ''
         },
     ])
 
@@ -146,18 +151,20 @@ export default function Portfolio() {
                 </ul>
             </div>
             <div className="portfolio-list">
+            
             {showProjects(active).map((project) => (
-                <div className="portfolio-item mockup" key={project.id}>
-                    <div className="portfolio-thumb">
+                
+                <a href = {project.github} className="portfolio-item mockup" key={project.id} target="_blank" rel="noopener noreferrer">
+                    <div className={project.id != 2?"portfolio-thumb":"ayos-techtopia"} >
                         <img src={project.image || reactPlaceholder} alt={project.title} />
                     </div>
                     <div className="portfolio-info">
                         <h4>{project.title}</h4>
                         <span className="portfolio-cat">{project.description}</span>
                     </div>
-                </div>
-            ))}
-            </div>    
+                </a>
+            ))}   
+            </div> 
             </div>
         </section>
 
@@ -209,20 +216,19 @@ export default function Portfolio() {
                 </div>
                 <p className="about-lead">3rd year BS-Computer Science with a passion for building and creating tech solutions.</p>
                 <p className="about-desc">Hello, i'm Alex!, an aspiring software developer and tech enthusiast based in the Philippines. 
-                    <br/>I love building web applications and exploring new technologies. 
+                    <br/>I love building logics and exploring new technologies. 
                     <br/>I've participated in several development projects from personal projects to hackathons and organizational projects.
-                    <br/>I'm always open to learn new technologies and grow my skills along the way.
+                    <br/>I'm always eager to learn new technologies and grow my skills along the way.
                 </p>
                 <div className="about-actions">
-                    <a href="#contact" className="btn btn-primary">Hire Me</a>
-                    <a href="https://drive.google.com/uc?export=download&id=13EgQU6rQh4q-v85R59Rdt1LHrUiAgEvd" className="btn btn-secondary" download='AlexGaledo_CV'>Download CV</a>
+                    <a href="https://drive.google.com/uc?export=download&id=1AiYh_HaPLD-Mhnux0DhW_gK3ihJln8wk" className="btn btn-secondary" download='AlexGaledo_CV'>Download CV</a>
                 </div>
                 </div>
             </div>
             </div>
         </section>
 
-        {/* Contact Section */}
+        {/* Contact Section
         <section className="contact" id="contact">
             <div className="container">
             <div className="section-title">
@@ -257,13 +263,13 @@ export default function Portfolio() {
                 </div>
             </div>
             </div>
-        </section>
+        </section> */}
 
         {/* Footer Section */}
         <footer className="footer">
             <div className="container">
             <div className="footer-social">
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.facebook.com/alex.galedo.9/" target="_blank" rel="noopener noreferrer">
                     <img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook" width="24" />
                     </a>
 
@@ -271,7 +277,7 @@ export default function Portfolio() {
                     <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" width="24" />
                     </a>
 
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                    <a href="https://www.linkedin.com/in/alexander-galedo/" target="_blank" rel="noopener noreferrer">
                     <img src="https://icons.iconarchive.com/icons/simpleicons-team/simple/128/linkedin-icon.png" alt="LinkedIn" width="24" />
                     </a>
             </div>
